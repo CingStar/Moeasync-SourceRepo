@@ -1,0 +1,35 @@
+{
+  "sourceList": {
+    "animeSources": [
+      {
+        "featureID": "web-selector",
+        "version": "1.1",
+        "config": {
+          "name": "海星动漫",
+          "baseUrl": "https://www.haixingdmx.com/",
+          "iconUrl": "https://www.haixingdmx.com/hdst/hx_pic/favicon.ico",
+          "searchConfig": {
+            "searchUrl": "https://www.haixingdmx.com/s_all?ex=1&kw={keyword}",
+            "selectorName": "body > div:nth-child(4) > div.fire.l > div.lpic > ul > li > h2 > a",
+            "selectorLink": "body > div:nth-child(4) > div.fire.l > div.lpic > ul > li > h2 > a"
+          },
+          "episodeConfig": {
+            "isMultiLine": true,
+            "selectorLineName": "body > div:nth-child(2) > div.fire.l > div:nth-child(4) > ul > li",
+            "selectorLineLink": "body > div:nth-child(2) > div.fire.l > div:nth-child(4) > div > div > ul",
+            "selectorEpisodeName": "li > a",
+            "selectorEpisodeLink": "li > a",
+            "matchVideoUrl": "^(?!.*url=).*https.*m3u8$"
+          },
+          "expansionConfig": {
+            "subjectConfig": {
+              "selectorCover": "body > div:nth-child(4) > div.fire.l > div.lpic > ul > li > a > img",
+              "selectorSummary": "body > div:nth-child(2) > div.fire.l > div.info",
+              "coverClassTag": "src"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "sourceList": {
+    "animeSources": [
+      {
+        "featureID": "web-selector",
+        "version": "1.1",
+        "config": {
+          "name": "去看吧",
+          "baseUrl": "https://11kt.net/",
+          "iconUrl": "https://11kt.net/klogo.png",
+          "searchConfig": {
+            "searchUrl": "https://11kt.net/index.php/vod/search.html?wd={keyword}",
+            "selectorName": "body > div.fed-main-info.fed-min-width > div > div > dl > dd.fed-deta-content > h1 > a",
+            "selectorLink": "body > div.fed-main-info.fed-min-width > div > div > dl > dd.fed-deta-content > h1 > a"
+          },
+          "episodeConfig": {
+            "isMultiLine": true,
+            "selectorLineName": "body > div.fed-main-info.fed-min-width > div > div.fed-tabs-info > div > div.fed-tabs-item > div.fed-drop-boxs > ul > li > a",
+            "selectorLineLink": "body > div.fed-main-info.fed-min-width > div > div.fed-tabs-info > div > div.fed-tabs-item > div.fed-drop-boxs > div.fed-play-item",
+            "selectorEpisodeName": "ul:nth-child(2) > li > a",
+            "selectorEpisodeLink": "ul:nth-child(2) > li > a",
+            "matchVideoUrl": "^(?!.*url=).*https.*m3u8$"
+          },
+          "expansionConfig": {
+            "subjectConfig": {
+              "selectorCover": "body > div.fed-main-info.fed-min-width > div > div > dl > dt > a",
+              "selectorSummary": "body > div.fed-main-info > div > div:nth-child(1) > div.fed-col-xs12 > dl > dd.fed-deta-content > ul > li.fed-col-xs12 > div",
+              "coverClassTag": "data-original"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

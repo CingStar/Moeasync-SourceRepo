@@ -1,0 +1,41 @@
+{
+  "sourceList": {
+    "animeSources": [
+      {
+        "featureID": "web-selector",
+        "version": "1.3",
+        "config": {
+          "name": "饭团动漫",
+          "baseUrl": "https://acgfta.com/",
+          "iconUrl": "https://acgfta.com/template/ft-v2/icon/acgfantuan-icon-144.png",
+          "searchConfig": {
+            "searchUrl": "https://acgfta.com/search.html?wd={keyword}",
+            "selectorName": "body > main > div > div.mt-2-5 > div > div > div > a",
+            "selectorLink": "body > main > div > div.mt-2-5 > div > div > div > a"
+          },
+          "episodeConfig": {
+            "isMultiLine": true,
+            "selectorLineName": "body > main > div > div.row.mt-1-25.mb-5 > div > div > div > ul > li > button",
+            "selectorLineLink": "body > main > div > div.row.mt-1-25.mb-5 > div > div > div > div > div.anime-episode.overflow-auto.tab-pane.fade",
+            "selectorEpisodeName": "a",
+            "selectorEpisodeLink": "a",
+            "matchVideoUrl": "^(?!.*url=).*https.*index.m3u8$"
+          },
+          "expansionConfig": {
+            "parserConfig": {
+              "type": "HTML-Parser",
+              "selectorTag": "body > main > div > div.row.mt-3 > div > div > script:nth-child(1)",
+              "matchVideoUrl": "",
+              "parserMode": "direct"
+            },
+            "subjectConfig": {
+              "selectorCover": "body > main > div > div.mt-2-5 > div > div > div > div > div > img",
+              "selectorSummary": "body > main > div > div:nth-child(4) > div.col-xl-10.col-md-9 > div.row > div.col-lg-9 > div",
+              "coverClassTag": "data-src"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "sourceList": {
+    "animeSources": [
+      {
+        "featureID": "web-selector",
+        "version": "1.3.1",
+        "config": {
+          "name": "稀饭动漫",
+          "baseUrl": "https://anime.xifanacg.com/",
+          "iconUrl": "https://dm.xifanacg.com/template/dsn2/static/img/fav.png",
+          "searchConfig": {
+            "searchUrl": "https://dm.xifanacg.com/search.html?wd={keyword}",
+            "selectorName": "body > div.box-width > div > div.search-list > div > div.detail-info > a > h3",
+            "selectorLink": "body > div.box-width > div > div.search-list > div > div.detail-info > a"
+          },
+          "episodeConfig": {
+            "isMultiLine": true,
+            "selectorLineName": "body > div.box-width.cor5 > div.anthology > div.anthology-tab > div > a.swiper-slide",
+            "selectorLineLink": "body > div.box-width.cor5 > div.anthology > div.anthology-list > div",
+            "selectorEpisodeName": "div > ul > li > a",
+            "selectorEpisodeLink": "div > ul > li > a",
+            "matchVideoUrl": "(?!.*&url)^https?://.*.mp4$"
+          },
+          "expansionConfig": {
+            "parserConfig": {
+              "type": "HTML-Parser",
+              "selectorTag": "body > div.box-width.player.player-style-1 > div.player-left > script:nth-child(3)",
+              "matchVideoUrl": "",
+              "parserMode": "direct"
+            },
+            "subjectConfig": {
+              "selectorCover": "body > div.box-width > div > div.search-list > div > div > div.detail-pic > img",
+              "selectorSummary": "body > div.vod-detail.style-detail > div.box-width.rel.wow > div.switch-box.top20 > div > div",
+              "selectorVerify": "body > div.msg-jump.cor4.pop-box",
+              "coverClassTag": "data-src"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

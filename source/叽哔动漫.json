@@ -1,0 +1,41 @@
+{
+  "sourceList": {
+    "animeSources": [
+      {
+        "featureID": "web-selector",
+        "version": "1.0",
+        "config": {
+          "name": "叽哔动漫",
+          "baseUrl": "https://www.jibi.cc/",
+          "iconUrl": "https://www.jibi.cc/upload/mxprocms/20240530-1/811f55cb787194c59e3f6d1d8724571c.jpg",
+          "searchConfig": {
+            "searchUrl": "https://www.jibi.cc/index.php/vod/search.html?wd={keyword}",
+            "selectorName": "body > div.page.list > div.main > div > div > div.module-main > div.module-items > div > div.module-card-item-info > div > a > strong",
+            "selectorLink": "body > div.page.list > div.main > div > div > div.module-main > div.module-items > div > a"
+          },
+          "episodeConfig": {
+            "isMultiLine": true,
+            "selectorLineName": "body > div.page.view > div.main > div > div:nth-child(5) > div > div > div > div >div.module-tab-item > span",
+            "selectorLineLink": "body > div.page.view > div.main > div > div:nth-child(5) > div.module-list > div",
+            "selectorEpisodeName": "div > a > span",
+            "selectorEpisodeLink": "div > a",
+            "matchVideoUrl": ""
+          },
+          "expansionConfig": {
+            "parserConfig": {
+              "type": "HTML-Parser",
+              "selectorTag": "body > div.page.player > div.main > div > div.module.module-player > div > div.player-box > div > script:nth-child(1)",
+              "matchVideoUrl": "",
+              "parserMode": "direct"
+            },
+            "subjectConfig": {
+              "selectorCover": "body > div.page.list > div.main > div > div > div.module-main > div.module-items > div > a > div > div.module-item-pic > img",
+              "selectorSummary": "body > div.page.view > div.main > div > div.module > div > div.module-info-main > div.module-info-content > div.module-info-items > div.module-info-item > div > p",
+              "coverClassTag": "data-original"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

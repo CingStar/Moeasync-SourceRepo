@@ -1,0 +1,41 @@
+{
+  "sourceList": {
+    "animeSources": [
+      {
+        "featureID": "web-selector",
+        "version": "1.0",
+        "config": {
+          "name": "omofun",
+          "baseUrl": "https://enlienli.link/",
+          "iconUrl": "https://enlienli.link/upload/mxprocms/20230707-1/49f4b8a7fd5cbf77ffcfa7a52e755675.gif",
+          "searchConfig": {
+            "searchUrl": "https://enlienli.link/vod/search.html?wd={keyword}",
+            "selectorName": "body > div.page.list > div.main > div > div > div.module-main > div.module-items > div > div.module-card-item-info > div > a > strong",
+            "selectorLink": "body > div.page.list > div.main > div > div > div.module-main > div.module-items > div > a"
+          },
+          "episodeConfig": {
+            "isMultiLine": true,
+            "selectorLineName": "#y-playList > div.module-tab-item > span",
+            "selectorLineLink": "body > div.page.view > div.main > div > div:nth-child(2) > div.module-list > div",
+            "selectorEpisodeName": "div > a > span",
+            "selectorEpisodeLink": "div > a",
+            "matchVideoUrl": ""
+          },
+          "expansionConfig": {
+            "parserConfig": {
+              "type": "HTML-Parser",
+              "selectorTag": "body > div.page.player > div.main > div > div.module.module-player > div > div.player-box > div > script:nth-child(1)",
+              "matchVideoUrl": "",
+              "parserMode": "direct"
+            },
+            "subjectConfig": {
+              "selectorCover": "body > div.page.list > div.main > div > div > div.module-main > div.module-items > div > a > div > div.module-item-pic > img",
+              "selectorSummary": "body > div.page.view > div.main > div > div.module > div > div.module-info-main > div.module-info-content > div.module-info-items > div.module-info-item > div > p",
+              "coverClassTag": "data-original"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
