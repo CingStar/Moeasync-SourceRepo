@@ -5,6 +5,7 @@ on:
     branches: [ main, master ]
     paths:
       - 'source/*.json'          # 仅当源文件变更时触发
+  workflow_dispatch: {}          # 支持手动触发（不带变更文件 → 脚本 fallback 全量重建）
 
 permissions:
   contents: write
@@ -26,8 +27,8 @@ jobs:
       - name: Get changed source files
         id: changed
         run: |
-          # 获取本次推送中变更的源文件（新增、修改、删除、重命名）
-          git diff --name-only --diff-filter=ACMR ${{ github.event.before }} ${{ github.event.after }} -- 'source/*.json' > changed.txt
+          # 获取本次推送中变更的源文件（新增、修改、删除、重命名；D=删除，用于清理旧索引条目）
+          git diff --name-only --diff-filter=ACMRD ${{ github.event.before }} ${{ github.event.after }} -- 'source/*.json' > changed.txt
           # 将文件列表转为空格分隔的一行，存入环境变量
           CHANGED=$(cat changed.txt | tr '\n' ' ')
           echo "files=$CHANGED" >> $GITHUB_OUTPUT
