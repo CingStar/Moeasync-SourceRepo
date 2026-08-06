@@ -28,7 +28,8 @@ jobs:
         id: changed
         run: |
           # 获取本次推送中变更的源文件（新增、修改、删除、重命名；D=删除，用于清理旧索引条目）
-          git diff --name-only --diff-filter=ACMRD ${{ github.event.before }} ${{ github.event.after }} -- 'source/*.json' > changed.txt
+          # core.quotepath=false: 防止中文文件名被转义成 \nnn 导致脚本找不到文件
+          git -c core.quotepath=false diff --name-only --diff-filter=ACMRD ${{ github.event.before }} ${{ github.event.after }} -- 'source/*.json' > changed.txt
           # 将文件列表转为空格分隔的一行，存入环境变量
           CHANGED=$(cat changed.txt | tr '\n' ' ')
           echo "files=$CHANGED" >> $GITHUB_OUTPUT
