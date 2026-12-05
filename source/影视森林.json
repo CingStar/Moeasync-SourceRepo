@@ -1,0 +1,41 @@
+{
+  "sourceList": {
+    "animeSources": [
+      {
+        "featureID": "web-selector",
+        "version": "1.0",
+        "config": {
+          "name": "影视森林",
+          "baseUrl": "http://www.hc34567.com",
+          "iconUrl": "http://www.hc34567.com/static/images/logo.png",
+          "searchConfig": {
+            "searchUrl": "http://www.hc34567.com/hcvodsearch/{keyword}----------1---.html",
+            "selectorName": "#searchList h4 a",
+            "selectorLink": "#searchList h4 a"
+          },
+          "episodeConfig": {
+            "isMultiLine": true,
+            "selectorLineName": "ul.nav-tabs > li > a",
+            "selectorLineLink": ".myui-content__list",
+            "selectorEpisodeName": "li > a",
+            "selectorEpisodeLink": "li > a",
+            "matchVideoUrl": ""
+          },
+          "expansionConfig": {
+            "parserConfig": {
+              "type": "HTML-Parser",
+              "selectorTag": "div.embed-responsive > script",
+              "matchVideoUrl": "",
+              "parserMode": "direct"
+            },
+            "subjectConfig": {
+              "selectorCover": "#searchList .thumb > a",
+              "selectorSummary": ".myui-content__detail",
+              "coverClassTag": "data-original"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

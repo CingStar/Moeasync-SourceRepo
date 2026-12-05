@@ -1,0 +1,41 @@
+{
+  "sourceList": {
+    "animeSources": [
+      {
+        "featureID": "web-selector",
+        "version": "1.0",
+        "config": {
+          "name": "动漫共和国",
+          "baseUrl": "https://www.dmghg1.com",
+          "iconUrl": "https://www.dmghg1.com/upload/mxprocms/20260122-1/06b0c1b6ef7355e1e11f135bceabe7a4.png",
+          "searchConfig": {
+            "searchUrl": "https://www.dmghg1.com/index.php/vod/search.html?wd={keyword}",
+            "selectorName": ".module-card-item-title > a",
+            "selectorLink": ".module-card-item-title > a"
+          },
+          "episodeConfig": {
+            "isMultiLine": true,
+            "selectorLineName": "#y-playList .module-tab-item > span",
+            "selectorLineLink": ".module-play-list-content",
+            "selectorEpisodeName": "a.module-play-list-link",
+            "selectorEpisodeLink": "a.module-play-list-link",
+            "matchVideoUrl": ""
+          },
+          "expansionConfig": {
+            "parserConfig": {
+              "type": "HTML-Parser",
+              "selectorTag": ".player-box-main > script",
+              "matchVideoUrl": "",
+              "parserMode": "direct"
+            },
+            "subjectConfig": {
+              "selectorCover": ".module-item-pic > img",
+              "selectorSummary": "div.module-info-item p",
+              "coverClassTag": "data-original"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

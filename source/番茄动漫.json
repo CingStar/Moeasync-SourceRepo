@@ -1,0 +1,41 @@
+{
+  "sourceList": {
+    "animeSources": [
+      {
+        "featureID": "web-selector",
+        "version": "1.0",
+        "config": {
+          "name": "番茄动漫",
+          "baseUrl": "https://www.fqdm.cc",
+          "iconUrl": "https://www.fqdm.cc/upload/mxprocms/20240530-1/3d17fab3cb763e6ad7031974bf87f322.jpg",
+          "searchConfig": {
+            "searchUrl": "https://www.fqdm.cc/index.php/vod/search.html?wd={keyword}",
+            "selectorName": ".module-card-item-title > a",
+            "selectorLink": ".module-card-item-title > a"
+          },
+          "episodeConfig": {
+            "isMultiLine": true,
+            "selectorLineName": "#y-playList .module-tab-item > span",
+            "selectorLineLink": ".module-play-list-content",
+            "selectorEpisodeName": "a.module-play-list-link",
+            "selectorEpisodeLink": "a.module-play-list-link",
+            "matchVideoUrl": ""
+          },
+          "expansionConfig": {
+            "parserConfig": {
+              "type": "HTML-Parser",
+              "selectorTag": ".player-box-main > script",
+              "matchVideoUrl": "",
+              "parserMode": "direct"
+            },
+            "subjectConfig": {
+              "selectorCover": ".module-item-pic > img",
+              "selectorSummary": "div.module-info-item p",
+              "coverClassTag": "data-original"
+            }
+          }
+        }
+      }
+    ]
+  }
+}
