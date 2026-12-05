@@ -4,11 +4,17 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'source/*.json'          # 仅当源文件变更时触发
-  workflow_dispatch: {}          # 支持手动触发（不带变更文件 → 脚本 fallback 全量重建）
+      - 'source/*.json'                    # 源文件增删改
+      - 'scripts/buildSourceIndex.js'      # 构建脚本本身变化时也跑一次对账
+  workflow_dispatch: {}                    # 手动触发（无变更列表 → 走索引对账）
 
 permissions:
   contents: write
+
+# 同一时刻只允许一个索引任务，避免并发推送互相覆盖
+concurrency:
+  group: update-source-index
+  cancel-in-progress: false
 
 jobs:
   update-index:
@@ -17,7 +23,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0             # 获取完整历史以便获取 commit 时间
+          fetch-depth: 0             # 需要完整历史来 diff 变更文件
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -26,27 +32,43 @@ jobs:
 
       - name: Get changed source files
         id: changed
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
         run: |
-          # 获取本次推送中变更的源文件（新增、修改、删除、重命名；D=删除，用于清理旧索引条目）
-          # core.quotepath=false: 防止中文文件名被转义成 \nnn 导致脚本找不到文件
-          git -c core.quotepath=false diff --name-only --diff-filter=ACMRD ${{ github.event.before }} ${{ github.event.after }} -- 'source/*.json' > changed.txt
-          # 将文件列表转为空格分隔的一行，存入环境变量
-          CHANGED=$(cat changed.txt | tr '\n' ' ')
-          echo "files=$CHANGED" >> $GITHUB_OUTPUT
-          echo "Changed files: $CHANGED"
+          set -euo pipefail
+          : > changed.txt
+          # 首次推送 before 是全 0，或对象不存在时，直接留空 → 脚本会走索引对账
+          if [ -n "${BEFORE:-}" ] \
+             && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+             && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            git -c core.quotepath=false diff --name-only --diff-filter=ACMRD "$BEFORE" "$AFTER" -- 'source/*.json' > changed.txt || true
+          fi
+          echo "Changed files:"
+          cat changed.txt
+          # 多行输出，避免文件名含空格/中文时被 shell 拆词
+          {
+            echo 'files<<EOF'
+            cat changed.txt
+            echo 'EOF'
+          } >> "$GITHUB_OUTPUT"
 
       - name: Run index update script
-        run: node scripts/buildSourceIndex.js --changed-files ${{ steps.changed.outputs.files }}
-        # 如果没有任何变更文件（理论上不会发生，但安全处理），脚本会 fallback 到全量重建
+        env:
+          CHANGED_FILES: ${{ steps.changed.outputs.files }}
+        run: node scripts/buildSourceIndex.js
 
-      - name: Commit and push if index.json changed
+      - name: Commit and push if index changed
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add Index.json
           if git diff --staged --quiet; then
             echo "No changes to Index.json"
-          else
-            git commit -m "chore: auto-update source Index [skip ci]"
-            git push
+            exit 0
           fi
+          git commit -m "chore: auto-update source Index [skip ci]"
+          # 先 rebase 到远端最新，避免"期间又有新提交"导致 push 被拒、索引没更新
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
